@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-night-900 text-white;
+    overscroll-behavior: none;
+  }
+
+  /* Night mode: dim + red tint for preserving night vision */
+  .night-mode {
+    filter: brightness(0.25) sepia(1) hue-rotate(290deg) saturate(3);
+  }
+
+  /* Safe area for phones with home bar */
+  .safe-area-pb {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+}
+
+@layer utilities {
+  /* Prevent text selection on interactive elements */
+  .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
